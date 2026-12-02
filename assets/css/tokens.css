@@ -1,0 +1,238 @@
+/*
+ * tokens.css — Shared design tokens
+ * Portfolio v2.0.0 · itsyashwanth.vercel.app
+ *
+ * Single source of truth for all CSS custom properties.
+ * Consumed by: index.css, resume.css
+ *
+ * Sections:
+ *   1. Brand palette — Stitch Fluid Creative Night (Void/Copper)
+ *   2. Semantic status tokens
+ *   3. macOS traffic-light chrome (form header)
+ *   4. Print / ATS stylesheet tokens
+ *   5. Spacing scale
+ *   6. Typography
+ *   7. Radii
+ *   8. Motion
+ *   9. Layout
+ *  10. Light theme overrides
+ */
+
+/* =============================================
+   1. BRAND PALETTE — STITCH FLUID CREATIVE NIGHT
+   Text (--text-1/2/3) and accent (--accent/-dim/-2)
+   are derived from ONE golden contrast ladder:
+   target contrast = 5.2 × φⁿ (n=0,1,2) → 5.2, 8.41,
+   13.61. Base=5.2 sits just above the real WCAG AA
+   floor (4.5:1) for the 10–12px text these tokens are
+   actually used at, with headroom so it still clears
+   AA even layered on the lightest card surface.
+   Hue/saturation are held fixed per family (H=9,
+   text S=0.20, accent S=0.72) so only lightness moves
+   — preserves the Void/Copper warmth (Refactoring
+   UI: "saturate your darks") instead of fading to gray.
+   --accent is solved against the fixed dark
+   --color-on-accent (#1e1b18), since it doubles as a
+   button background with dark text on top, not just
+   page text — a plain page-bg contrast target would
+   have made the CTA buttons unreadable.
+   Surfaces use the classic golden-section split
+   (23.6% / 38.2% / 61.8% / 100%) interpolated from
+   --bg to --surface-4.
+   ============================================= */
+:root {
+  color-scheme: dark; /* native form controls / scrollbars follow [data-theme] */
+  --bg:          #161312;
+  --surface-lo:  #100e0d;
+  --surface:     #1e1b1a;
+  --surface-2:   #23201f;
+  --surface-3:   #2b2726;
+  --surface-4:   #383433;
+  --text-1:      #e5dbd9;
+  --text-2:      #c3aaa5;
+  --text-3:      #a57f79;
+  --accent:      #f9e0db;
+  --accent-dim:  #e36852;
+  --accent-2:    #eea295;
+  --border:      #56423f;
+  --border-strong: #7d6663;
+  --border-lo:   rgba(255,255,255,0.08);
+  --glass:       rgba(22,19,18,0.45);
+  --glass-b:     rgba(255,180,167,0.12);
+
+  /* =============================================
+     2. SEMANTIC STATUS TOKENS
+     ============================================= */
+  --color-on-accent:      #1e1b18;
+  --color-success:        #5CBF60;
+  --color-success-bg:     rgba(76,175,80,0.12);
+  --color-success-border: rgba(76,175,80,0.3);
+  --color-error:          #E07777;
+  --color-error-bg:       rgba(224,85,85,0.08);
+  --color-error-border:   rgba(224,85,85,0.3);
+
+  /* =============================================
+     3. MACOS TRAFFIC-LIGHT CHROME (form header)
+     ============================================= */
+  --color-traffic-red:    #FF5F57;
+  --color-traffic-yellow: #FEBC2E;
+  --color-traffic-green:  #28C840;
+
+  /* =============================================
+     4. PRINT / ATS STYLESHEET TOKENS
+     Used exclusively inside @media print in resume.css.
+     Defined here so they share the same token system.
+     ============================================= */
+  --print-bg:              #ffffff;
+  --print-text-primary:    #111111;
+  --print-text-body:       #222222;
+  --print-text-secondary:  #333333;
+  --print-text-meta:       #444444;
+  --print-text-faint:      #555555;
+  --print-text-caption:    #888888;
+  --print-border:          #cccccc;
+  --print-border-light:    #dddddd;
+  --print-border-section:  #333333;
+  --print-separator:       #aaaaaa;
+
+  /* =============================================
+     5. SPACING SCALE
+     ============================================= */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: calc(var(--space-3) * 1.5);
+  --space-5: calc(var(--space-3) * 2);
+  --space-6: calc(var(--space-3) * 3);
+  --space-7: calc(var(--space-3) * 5);
+  --space-8: calc(var(--space-3) * 8);
+  --section-gap: clamp(4rem, 8vw, 10rem);
+
+  /* =============================================
+     6. TYPOGRAPHY
+     ============================================= */
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-hero:    clamp(2.8rem, 8vw, 6rem);
+  --text-display: clamp(2rem, 5vw, 3rem);
+  --text-xl:      clamp(1.4rem, 3vw, 1.75rem);
+  --text-lg:      clamp(1.1rem, 2vw, 1.25rem);
+  --text-base:    clamp(0.95rem, 1.2vw, 1.05rem);
+  --text-sm:      clamp(0.82rem, 1vw, 0.9rem);
+  --text-xs:      0.75rem;
+
+  /* =============================================
+     7. RADII
+     ============================================= */
+  --r-sm:   4px;
+  --r-md:   8px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-2xl:  32px;
+  --r-full: 9999px;
+
+  /* =============================================
+     8. MOTION
+     ============================================= */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur:      220ms;
+
+  /* =============================================
+     9. LAYOUT
+     ============================================= */
+  --nav-h: 72px;
+  --tap:   44px; /* minimum interactive tap target */
+
+  /* =============================================
+     10. DOWNLOAD SYSTEM TOKENS
+     Used by download modal, status dot, comparison
+     toast, and error modal in resume.css.
+     Maps to existing palette — no new colours added.
+     ============================================= */
+
+  /* Traffic-light status dot — maps to §3 tokens */
+  --dl-dot-warming: var(--color-traffic-red);
+  --dl-dot-ready:   var(--color-traffic-green);
+
+  /* Modal surface + backdrop */
+  --dl-modal-bg:      var(--surface-2);
+  --dl-modal-border:  var(--border);
+  --dl-modal-shadow:  0 24px 64px rgba(0,0,0,0.6);
+  --dl-backdrop:      rgba(0,0,0,0.7);
+
+  /* Option button hover */
+  --dl-option-hover:  var(--surface-3);
+  --dl-option-border: var(--border-lo);
+
+  /* Comparison toast + error modal */
+  --dl-toast-bg:      var(--surface-3);
+  --dl-toast-border:  var(--border);
+  --dl-error-bg:      var(--surface-2);
+}
+
+/* =============================================
+   10. LIGHT THEME OVERRIDES
+   --text-1/2/3 and surfaces follow the same golden
+   ladder/golden-section logic as the dark theme above.
+   --accent/-dim/-2 are kept at their original values
+   here, NOT run through the ladder: --accent doubles
+   as a button background under fixed dark on-accent
+   text, and simultaneously as standalone colored text
+   against this light page background — two opposite
+   lightness needs on one token. The original values
+   are the working compromise between them; a clean
+   golden-ratio value for one job actively breaks the
+   other (verified: a page-bg-optimized dark accent
+   drops CTA-button-text contrast to ~1.4:1). Rather
+   than silently ship a broken button, this one family
+   is left alone in light mode.
+   ============================================= */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg:          #faf6f2;
+  --surface-lo:  #ffffff;
+  --surface:     #f2ede9;
+  --surface-2:   #eee7e3;
+  --surface-3:   #e6dfd9;
+  --surface-4:   #dad0ca;
+  --text-1:      #312724;
+  --text-2:      #584440;
+  --text-3:      #7d625b;
+  --accent:      #b54e3a;
+  --accent-dim:  #d06050;
+  --accent-2:    #7a4a20;
+  --border:      #bfa8a2;
+  --border-strong: #9c8681;
+  --border-lo:   rgba(0,0,0,0.13);
+  --glass:       rgba(250,246,242,0.98);
+  --glass-b:     rgba(181,78,58,0.16);
+}
+
+/* =============================================
+   11. ICON BUTTON — shared theme toggle, used by
+   resume.html and admin.html (the portfolio pages
+   use their own copy in site.css). Icons are the
+   same inline sun/moon SVGs as site.css's #themeBtn.
+   ============================================= */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  color: var(--text-1);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease-out);
+}
+.icon-btn:hover { border-color: var(--border-lo); }
+.icon-btn:active { transform: scale(0.98); }
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon-btn .ic { width: 20px; height: 20px; }
+.icon-btn .moon { display: none; }
+[data-theme='light'] .icon-btn .sun { display: none; }
+[data-theme='light'] .icon-btn .moon { display: inline; }

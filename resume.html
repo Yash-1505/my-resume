@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#161312" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf6f2" media="(prefers-color-scheme: light)">
+  <!-- Resolve theme before first paint: stored override, else OS preference. Keeps data-theme="dark" as the no-JS fallback. -->
+  <script>(function(){try{var t=localStorage.getItem('theme');var m=document.querySelector('meta[name="color-scheme"]');if(t==='light'||t==='dark'){if(m)m.setAttribute('content',t);}else{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(m)m.setAttribute('content','dark light');}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <title>Yashwanth Marella — Resume</title>
+  <meta name="description" content="Resume of Yashwanth Marella — B.Tech AI & DS student at Parul University, Vadodara.">
+  <meta name="author" content="Yashwanth Marella">
+  <link rel="canonical" href="https://yashwanthmarella.me/resume">
+
+  <!-- ═══ FONTS ═══ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- ═══ STYLESHEETS ═══ -->
+  <!-- tokens.css must be first — all other sheets depend on its custom properties -->
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/resume.css">
+</head>
+<body>
+
+  <!-- NAV (screen only — hidden on print) -->
+  <nav class="resume-nav">
+    <a href="/" class="nav-brand">YM<span class="nav-brand-period">.</span></a>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to light theme"><svg class="ic sun" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg><svg class="ic moon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></button>
+      <a href="/" class="btn-back">← Back to Portfolio</a>
+      <!-- Traffic-light dot: data-state driven by M1 LibCheck in resume.js
+           warming = libs loading | ready = libs loaded | failed = load error -->
+      <span
+        id="dlStatusDot"
+        class="dl-status-dot"
+        data-state="warming"
+        aria-label="PDF generator loading…"
+        title="PDF generator status"
+      ></span>
+      <button class="btn-print" id="downloadBtn" disabled>
+        Download PDF ↓
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- ─── HEADER ─── -->
+    <header class="resume-header">
+      <h1 class="resume-name">Yashwanth Siva Sai Kumar Marella<span class="period">.</span></h1>
+      <p class="resume-role">B.Tech AI &amp; Data Science Student &nbsp;·&nbsp; Parul University</p>
+      <div class="contact-row">
+        <span class="contact-item">
+          <span>@</span>
+          <a href="mailto:Yashwanth.Marella@yahoo.com">Yashwanth.Marella@yahoo.com</a>
+        </span>
+        <span class="contact-sep">|</span>
+        <span class="contact-item">
+          <span>W</span>
+          <a href="https://yashwanthmarella.me" target="_blank">yashwanthmarella.me</a>
+        </span>
+        <span class="contact-sep">|</span>
+        <span class="contact-item">
+          <span>in</span>
+          <a href="https://linkedin.com/in/yashwanth-marella" target="_blank">linkedin.com/in/yashwanth-marella</a>
+        </span>
+        <span class="contact-sep">|</span>
+        <span class="contact-item">
+          <span>⌥</span>
+          <a href="https://github.com/Yash-1505" target="_blank">github.com/Yash-1505</a>
+        </span>
+        <span class="contact-sep">|</span>
+        <span class="contact-item">
+          Vadodara, Gujarat, India
+        </span>
+      </div>
+    </header>
+
+    <!-- ─── SUMMARY ─── -->
+    <section class="resume-section" aria-label="Professional Summary">
+      <h2 class="section-title">Summary</h2>
+      <p class="summary-text">
+        3rd year B.Tech AI &amp; Data Science student at Parul University, Vadodara, with a completed One Year Diploma in
+        Neural Network &amp; Deep Learning (CGPA 8.03, First Class with Distinction). Learning Python, data analysis and
+        web development, with certifications from IBM, AWS, Microsoft and NPTEL. Open to internships in AI/ML
+        engineering, data science and full-stack roles.
+      </p>
+    </section>
+
+    <!-- ─── EDUCATION ─── -->
+    <section class="resume-section" aria-label="Education">
+      <h2 class="section-title">Education</h2>
+
+      <div class="edu-item">
+        <div class="edu-header">
+          <h3 class="edu-degree">B.Tech — Artificial Intelligence &amp; Data Science</h3>
+          <span class="edu-date">Aug 2024 – Present</span>
+        </div>
+        <p class="edu-school">Parul University (PIET), Vadodara, Gujarat, India</p>
+        <p class="edu-detail">CGPA: In progress · Currently in Semester 5 (Year 3 of 4)</p>
+        <p class="edu-detail">Relevant Coursework: Data Structures &amp; Algorithms, Database Management Systems, Operating Systems, Computer Networks, Artificial Intelligence, Software Engineering, Python Full-Stack Development</p>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-header">
+          <h3 class="edu-degree">One Year Diploma — Neural Network &amp; Deep Learning</h3>
+          <span class="edu-date">2025 – 2026</span>
+        </div>
+        <p class="edu-school">Faculty of Engineering and Technology, Parul University, Vadodara, Gujarat, India</p>
+        <p class="edu-detail">Completed · CGPA 8.03 / 10 · First Class with Distinction · Academic Year 2025-26</p>
+        <p class="edu-detail">Concurrent diploma alongside B.Tech — covers CNNs, RNNs, LSTMs, attention mechanisms, GANs, transfer learning</p>
+      </div>
+
+      <div class="edu-prior">
+        <span class="edu-prior-label">Prior Education</span>
+        <p class="edu-prior-line">PUC (12th) — Narayana Junior College, Vijayawada, Andhra Pradesh · APBIE · 2024</p>
+        <p class="edu-prior-line">SSLC (10th) — Kennedy High School, Vijayawada, Andhra Pradesh · CBSE · 2022</p>
+      </div>
+    </section>
+
+    <!-- ─── SKILLS ─── -->
+    <section class="resume-section" aria-label="Technical Skills">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-list">
+        <div class="skill-row">
+          <span class="skill-cat">Data</span>
+          <span class="skill-vals">Python, Pandas, EDA</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">LLM Applications</span>
+          <span class="skill-vals">Prompt Engineering, Generative AI Fundamentals</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">Front End</span>
+          <span class="skill-vals">JavaScript, HTML &amp; CSS</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">Backend &amp; Hosting</span>
+          <span class="skill-vals">Supabase (PostgreSQL), Vercel</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">Tools</span>
+          <span class="skill-vals">Git, GitHub</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">Coursework Level</span>
+          <span class="skill-vals">Java, SQL</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">Soft Skills</span>
+          <span class="skill-vals">Problem-Solving, Self-Directed Learning, Technical Communication, Adaptability, Teamwork</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CERTIFICATIONS ─── -->
+    <section class="resume-section" aria-label="Certifications">
+      <h2 class="section-title">Certifications</h2>
+      <div class="cert-list" id="cms-resume-certs">
+        <div class="cert-item">
+          <span class="cert-name">AWS Cloud Practitioner Essentials</span>
+          <span class="cert-issuer">AWS Training &amp; Certification · 17 Sep 2026</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">AWS Academy Graduate — Cloud Foundations</span>
+          <span class="cert-issuer">AWS Academy · 20 course hours · Sep 2026</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Computer Networks &amp; Internet Protocol</span>
+          <span class="cert-issuer">NPTEL · 12-week · 4 Credits · Jan–Apr 2026</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">AI Fluency for Students</span>
+          <span class="cert-issuer">Anthropic (Claude) · 2026</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Generative AI Fundamentals (7 Badges)</span>
+          <span class="cert-issuer">Microsoft Learn · 2026</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Statistics 101</span>
+          <span class="cert-issuer">eTrain (IBM) · 2026</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Python</span>
+          <span class="cert-issuer">eTrain (IBM) · Jul 2025</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">IT Specialist — JavaScript</span>
+          <span class="cert-issuer">Certiport / Pearson VUE · Mar 2025</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">IT Specialist — HTML &amp; CSS</span>
+          <span class="cert-issuer">Certiport / Pearson VUE · Feb 2025</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── EVENTS ─── -->
+    <section class="resume-section" aria-label="Events and Workshops">
+      <h2 class="section-title">Events &amp; Workshops</h2>
+      <div class="cert-list" id="cms-resume-events">
+        <div class="cert-item">
+          <span class="cert-name">Ethical Hacking &amp; Cybersecurity Workshop</span>
+          <span class="cert-issuer">VaultofCodes · 1 Nov 2026 · Assessment score 80/100</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">19 Scaler Masterclasses on AI, data science and engineering</span>
+          <span class="cert-issuer">Scaler · 11 Aug to 8 Sep 2026 · full list on yashwanthmarella.me</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">Vadodara Hackathon 6.0</span>
+          <span class="cert-issuer">Parul Innovation &amp; Entrepreneurship Research Centre · Sep 2025</span>
+        </div>
+        <div class="cert-item">
+          <span class="cert-name">21 Days Masterclass — Jetson AI</span>
+          <span class="cert-issuer">Pantech e Learning / IETE · Nov–Dec 2024</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="resume-footer">
+      Yashwanth Marella · yashwanthmarella.me · Yashwanth.Marella@yahoo.com · Last updated November 2026
+    </footer>
+
+  </div><!-- end page-wrap -->
+
+  <!-- ═══ SCRIPTS ═══
+       Vendor libs served same-origin from /assets/js/lib/ (script-src 'self' ✓).
+              resume.js deferred — all libs load first.
+  ══════════════════════════════════════════════════════════ -->
+  <script src="assets/js/theme-toggle.js" defer></script>
+  <script src="assets/js/lib/jspdf.umd.min.js"></script>
+  <script src="assets/js/resume.js" defer></script>
+</body>
+</html>
